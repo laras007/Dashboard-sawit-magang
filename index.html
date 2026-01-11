@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sawit</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <img src="logo-agrinas.png" alt="Logo" class="logo" onerror="this.style.display='none'">
+        <span class="navbar-title">Dashboard Kematangan Sawit</span>
+    </nav>
+    
+    <div class="dashboard-row">
+        
+        <div class="cards">
+            <div class="card">Janjang Kosong<br><span id="jk">0</span></div>
+            <div class="card">Kurang Masak<br><span id="km">0</span></div>
+            <div class="card">TBS Abnormal<br><span id="ab">0</span></div>
+            <div class="card">TBS Masak<br><span id="tm">0</span></div>
+            <div class="card">TBS Mentah<br><span id="tn">0</span></div>
+            <div class="card">Terlalu Masak<br><span id="tt">0</span></div>
+        </div>
+        
+        <div class="chart-container">
+            <div class="total-tandan">Total Tandan: <span id="total-tandan">0</span></div>
+             <canvas id="pieChart" width="400" height="400"></canvas>
+        </div>
+    </div>
+    
+
+    <h3>Titik Persebaran</h3>
+    <div id="map"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        var myPieChart;
+        var map;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Setup Pie Chart
+            const ctx = document.getElementById('pieChart').getContext('2d');
+            myPieChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Janjang Kosong', 'Kurang Masak', 'TBS Abnormal', 'TBS Masak', 'TBS Mentah', 'Terlalu Masak'],
+                    datasets: [{
+                        data: [0, 0, 0, 0, 0, 0],
+                        backgroundColor: ['#a81c29', '#fff27c', '#cef39d', '#439c31', '#ffe502', '#006032'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: false, // Diset false agar mengikuti width/height canvas
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            // 2. Setup Map
+            if(document.getElementById('map')) {
+                map = L.map('map').setView([-2.5489, 118.0149], 5);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+                
+                document.dispatchEvent(new Event('mapReady'));
+            }
+        });
+
+        // Fungsi Update Chart (Dipanggil script.js)
+        window.updatePieChart = function() {
+            const getVal = (id) => parseInt(document.getElementById(id).innerText) || 0;
+            
+            const newData = [
+                getVal('jk'), getVal('km'), getVal('ab'), 
+                getVal('tm'), getVal('tn'), getVal('tt')
+            ];
+
+            // Update Total Angka
+            document.getElementById('total-tandan').innerText = newData.reduce((a, b) => a + b, 0);
+
+            // Update Grafik Pie
+            if (myPieChart) {
+                myPieChart.data.datasets[0].data = newData;
+                myPieChart.update();
+            }
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

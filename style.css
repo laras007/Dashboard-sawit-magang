@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+/* Total tandan center */
+.total-tandan {
+    text-align: center;      /* Membuat posisi di tengah */
+    font-weight: bold;       /* Membuat Teks "Total Tandan:" DAN Angka jadi tebal */
+    font-size: 1.5rem;         /* Ukuran font besar */
+    margin-bottom: 10px;     /* Jarak ke elemen bawah */
+    color: #333;             /* Warna teks default */
+}
+/* Navbar styles */
+.navbar {
+    width: 100vw;
+    background: #ffffff;
+    padding: 10px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin: 0;
+    box-sizing: border-box;
+}
+.logo {
+    height: 40px;
+    width: auto;
+}
+
+.navbar-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #015713;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h2, h3 {
+    text-align: center;
+}
+
+.dashboard-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5cm 0.1cm;
+    align-items: start;
+    max-width: 16cm;
+    margin: 0;
+}
+
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+  
+.card {
+    background: #d2f8ba;
+    padding: 5px 5px 5px 5px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 13px;
+    min-width: 0;
+    width: 5cm;
+    height: 5cm;
+    aspect-ratio: 1 / 1;
+}
+
+.card span {
+    font-size: 50px;
+    font-weight: bold;
+    display: block;
+    margin-top: 6px;
+}
+
+#map {
+    height: 600px;
+}
+
+#pieChart {
+    display: block;
+    margin: 0 auto 30px auto;
+    background: #ffff;
+}
